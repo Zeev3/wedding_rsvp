@@ -1,4 +1,4 @@
-Wedding RSVP Website
+bla bla bla Wedding RSVP Website
 
 Files in this folder:
 - index.html
