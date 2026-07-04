@@ -10,6 +10,8 @@ const form = document.getElementById("rsvpForm");
 const submitBtn = document.getElementById("submitBtn");
 const successMsg = document.getElementById("successMsg");
 const countdown = document.getElementById("countdown");
+const showRsvpBtn = document.getElementById("showRsvpBtn");
+const calendarBtn = document.getElementById("calendarBtn");
 
 let musicOn = false;
 
@@ -37,10 +39,24 @@ musicBtn.addEventListener("click", () => {
 });
 
 startBtn.addEventListener("click", () => {
-  hero.classList.add("hidden");
-  invite.classList.remove("hidden");
   playMusic();
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  hero.classList.add("fade-out");
+
+  setTimeout(() => {
+    hero.remove();
+    document.body.classList.add("invite-open");
+    invite.classList.remove("hidden");
+    invite.style.display = "block";
+    invite.classList.add("fade-in");
+    window.scrollTo(0, 0);
+  }, 520);
+});
+
+showRsvpBtn.addEventListener("click", () => {
+  form.classList.remove("hidden-panel");
+  form.classList.add("reveal-panel");
+  showRsvpBtn.style.display = "none";
+  setTimeout(() => form.scrollIntoView({ behavior: "smooth", block: "center" }), 120);
 });
 
 function updateCountdown() {
@@ -59,8 +75,32 @@ function updateCountdown() {
   countdown.textContent = `עוד ${days} ימים, ${hours} שעות ו-${minutes} דקות`;
 }
 
+function setupCalendarLink() {
+  const title = encodeURIComponent("החתונה של יעל וזאב");
+  const details = encodeURIComponent("יעל וזאב חוגגים נישואין 💛");
+  const location = encodeURIComponent("כ״ח באייר 19, חדרה");
+  const dates = "20260806T163000Z/20260806T213000Z"; // 19:30-00:30 Israel time
+  calendarBtn.href = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${dates}&details=${details}&location=${location}`;
+}
+
 updateCountdown();
+setupCalendarLink();
 setInterval(updateCountdown, 60 * 1000);
+
+function launchConfetti() {
+  const colors = ["#f4d28b", "#fff7e6", "#c8953b", "#ffe7ad"];
+
+  for (let i = 0; i < 44; i++) {
+    const piece = document.createElement("span");
+    piece.className = "confetti-piece";
+    piece.style.left = `${Math.random() * 100}vw`;
+    piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+    piece.style.animationDelay = `${Math.random() * 280}ms`;
+    piece.style.transform = `rotate(${Math.random() * 180}deg)`;
+    document.body.appendChild(piece);
+    setTimeout(() => piece.remove(), 1900);
+  }
+}
 
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
@@ -73,6 +113,16 @@ form.addEventListener("submit", async (event) => {
 
   if (!data.name || !data.attendance || !data.guests) return;
 
+  const previousName = localStorage.getItem("wedding_rsvp_name");
+  if (previousName && previousName === data.name) {
+    successMsg.querySelector("h3").textContent = "כבר קיבלנו את האישור שלך";
+    successMsg.querySelectorAll("p")[0].textContent = "אפשר לעדכן אותנו אישית אם משהו השתנה.";
+    form.classList.add("submitted");
+    successMsg.style.display = "block";
+    launchConfetti();
+    return;
+  }
+
   submitBtn.disabled = true;
   submitBtn.textContent = "שולח...";
 
@@ -83,14 +133,12 @@ form.addEventListener("submit", async (event) => {
       body: JSON.stringify(data)
     });
 
+    localStorage.setItem("wedding_rsvp_name", data.name);
     form.reset();
+    form.classList.add("submitted");
     successMsg.style.display = "block";
+    launchConfetti();
     submitBtn.textContent = "נשלח בהצלחה";
-
-    setTimeout(() => {
-      submitBtn.disabled = false;
-      submitBtn.textContent = "שליחת אישור הגעה";
-    }, 1800);
   } catch (error) {
     submitBtn.disabled = false;
     submitBtn.textContent = "שליחת אישור הגעה";

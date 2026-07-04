@@ -2,7 +2,8 @@
 <html lang="he" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#15100a" />
   <title>יעל וזאב חוגגים נישואין</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,7 +26,7 @@
   </button>
 
   <main class="site">
-    <section class="hero card" id="hero">
+    <section class="hero hero-screen card" id="hero">
       <p class="eyebrow">Save the Date</p>
       <h1>יעל & זאב</h1>
       <p class="subtitle">מתרגשים להזמין אתכם לחגוג איתנו</p>
@@ -53,7 +54,11 @@
 
       <div class="countdown" id="countdown">טוען ספירה לאחור...</div>
 
-      <form id="rsvpForm" class="rsvp">
+      <div class="action-row single-action">
+        <button class="primary" id="showRsvpBtn" type="button">אישור הגעה</button>
+      </div>
+
+      <form id="rsvpForm" class="rsvp form-panel hidden-panel">
         <label>
           שם מלא
           <input id="name" type="text" placeholder="לדוגמה: ישראל ישראלי" autocomplete="name" required />
@@ -81,7 +86,12 @@
         <button class="primary" id="submitBtn" type="submit">שליחת אישור הגעה</button>
       </form>
 
-      <div class="success" id="successMsg">תודה רבה! התשובה נשמרה 💛</div>
+      <div class="success success-panel" id="successMsg">
+        <div class="success-heart">💛</div>
+        <h3>תודה רבה!</h3>
+        <p>אנחנו כבר מתרגשים לחגוג איתכם.</p>
+        <p>יעל וזאב</p>
+      </div>
 
       <section class="map-section">
         <h3>איך מגיעים?</h3>
@@ -93,8 +103,17 @@
             src="https://www.google.com/maps?q=%D7%9B%D7%B4%D7%97%20%D7%91%D7%90%D7%99%D7%99%D7%A8%2019%20%D7%97%D7%93%D7%A8%D7%94&output=embed">
           </iframe>
         </div>
-        <a class="maps-btn" href="https://maps.app.goo.gl/939xNaJ99b3qXAiX7" target="_blank" rel="noopener">
-          ניווט עם Google Maps
+        <div class="nav-buttons">
+          <a class="nav-btn" href="https://waze.com/ul?q=%D7%9B%D7%B4%D7%97%20%D7%91%D7%90%D7%99%D7%99%D7%A8%2019%20%D7%97%D7%93%D7%A8%D7%94&navigate=yes" target="_blank" rel="noopener">
+            📍 Waze
+          </a>
+          <a class="nav-btn" href="https://maps.app.goo.gl/939xNaJ99b3qXAiX7" target="_blank" rel="noopener">
+            📍 Google Maps
+          </a>
+        </div>
+
+        <a class="calendar-btn" id="calendarBtn" target="_blank" rel="noopener">
+          📅 הוספה ליומן
         </a>
       </section>
 
