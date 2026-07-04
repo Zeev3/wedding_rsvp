@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>יעל וזאב חוגגים נישואין</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600;700;800&family=Frank+Ruhl+Libre:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="background" aria-hidden="true"></div>
+  <div class="shade" aria-hidden="true"></div>
+  <div class="particles" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <audio id="music" loop preload="auto">
+    <source src="music.mp3" type="audio/mpeg" />
+  </audio>
+
+  <button class="music-control" id="musicBtn" type="button" aria-label="הפעלת מוזיקה">
+    ♪ הפעלת מוזיקה
+  </button>
+
+  <main class="site">
+    <section class="hero card" id="hero">
+      <p class="eyebrow">Save the Date</p>
+      <h1>יעל & זאב</h1>
+      <p class="subtitle">מתרגשים להזמין אתכם לחגוג איתנו</p>
+      <button class="primary" id="startBtn" type="button">פתחו את ההזמנה</button>
+    </section>
+
+    <section class="invite card hidden" id="invite">
+      <p class="eyebrow">יעל וזאב חוגגים נישואין</p>
+      <h2>בואו לחגוג איתנו</h2>
+
+      <div class="details">
+        <div>
+          <span>יום חמישי</span>
+          <strong>6.8.2026</strong>
+        </div>
+        <div>
+          <span>שעה</span>
+          <strong>19:30</strong>
+        </div>
+        <div>
+          <span>מיקום</span>
+          <strong>כ״ח באייר 19, חדרה</strong>
+        </div>
+      </div>
+
+      <div class="countdown" id="countdown">טוען ספירה לאחור...</div>
+
+      <form id="rsvpForm" class="rsvp">
+        <label>
+          שם מלא
+          <input id="name" type="text" placeholder="לדוגמה: ישראל ישראלי" autocomplete="name" required />
+        </label>
+
+        <label>
+          האם תגיעו?
+          <select id="attendance" required>
+            <option value="">בחרו תשובה</option>
+            <option value="כן">כן, בשמחה</option>
+            <option value="לא">לצערי לא</option>
+            <option value="אולי">אולי</option>
+          </select>
+        </label>
+
+        <label>
+          הרכב הגעה
+          <select id="guests" required>
+            <option value="">בחרו אפשרות</option>
+            <option value="רק אני">רק אני</option>
+            <option value="פלוס אחד">אני מגיע/ה עם +1</option>
+          </select>
+        </label>
+
+        <button class="primary" id="submitBtn" type="submit">שליחת אישור הגעה</button>
+      </form>
+
+      <div class="success" id="successMsg">תודה רבה! התשובה נשמרה 💛</div>
+
+      <section class="map-section">
+        <h3>איך מגיעים?</h3>
+        <div class="map-wrap">
+          <iframe
+            title="מפה לכ״ח באייר 19 חדרה"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            src="https://www.google.com/maps?q=%D7%9B%D7%B4%D7%97%20%D7%91%D7%90%D7%99%D7%99%D7%A8%2019%20%D7%97%D7%93%D7%A8%D7%94&output=embed">
+          </iframe>
+        </div>
+        <a class="maps-btn" href="https://maps.app.goo.gl/939xNaJ99b3qXAiX7" target="_blank" rel="noopener">
+          ניווט עם Google Maps
+        </a>
+      </section>
+
+      <p class="footer-note">מחכים לחגוג איתכם ✨</p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
